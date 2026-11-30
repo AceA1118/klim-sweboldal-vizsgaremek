@@ -1,11 +1,19 @@
-import { NavLink, Link } from "react-router-dom";
+import { NavLink, Link, useNavigate } from "react-router-dom";
+import { useAuth } from "../context/AuthContext.jsx";
 import "./Navbar.css";
 
 export default function Navbar({ dark, onToggleDark }) {
-return (
+  const { user, logout } = useAuth();
+  const navigate = useNavigate();
+
+  function handleLogout() {
+    logout();
+    navigate("/");
+  }
+
+  return (
     <nav className="navbar">
       <div className="container navbar-inner">
-        {/* Logó */}
         <Link to="/" className="navbar-logo">
           <div className="logo-icon">CK</div>
           <div>
@@ -14,7 +22,6 @@ return (
           </div>
         </Link>
 
-        {/* Menüpontok */}
         <ul className="navbar-links">
           <li><NavLink to="/" end>Főoldal</NavLink></li>
           <li><NavLink to="/webshop">Webshop</NavLink></li>
@@ -23,12 +30,21 @@ return (
           <li><NavLink to="/szamlazas">Számlázás</NavLink></li>
         </ul>
 
-        {/* Gombok jobb oldalon */}
         <div className="navbar-actions">
           <button className="icon-button" aria-label="Sötét mód" onClick={onToggleDark}>
             {dark ? "☀️" : "🌙"}
-          </button>         
+          </button>
           <button className="icon-button" aria-label="Kosár">🛒</button>
+
+          {user ? (
+            <>
+              <span className="navbar-user">{user.name}</span>
+              <button className="admin-button" onClick={handleLogout}>Kilépés</button>
+            </>
+          ) : (
+            <Link to="/bejelentkezes" className="login-link">Belépés</Link>
+          )}
+
           <button className="admin-button">Admin</button>
         </div>
       </div>
