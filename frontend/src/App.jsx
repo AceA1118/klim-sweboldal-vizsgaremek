@@ -8,6 +8,7 @@ import Booking from "./pages/Booking.jsx";
 import Calculator from "./pages/Calculator.jsx";
 import Invoice from "./pages/Invoice.jsx";
 import Login from "./pages/Login.jsx";
+import Register from "./pages/Register.jsx";
 
 export default function App() {
   
@@ -31,6 +32,7 @@ export default function App() {
         <Route path="/kalkulator" element={<Calculator />} />
         <Route path="/szamlazas" element={<Invoice />} />
         <Route path="/bejelentkezes" element={<Login />} />
+        <Route path="/regisztracio" element={<Register />} />
       </Routes>
 
       <Footer />
