@@ -1,1 +1,30 @@
-<p>navbar works!</p>
+<nav class="navbar">
+  <div class="container navbar-inner">
+    <a routerLink="/" class="navbar-logo">
+      <div class="logo-icon">CK</div>
+      <div>
+        <div class="logo-title">Csákó Klíma</div>
+        <div class="logo-subtitle">Klimatizálás &amp; Szerviz</div>
+      </div>
+    </a>
+
+    <ul class="navbar-links">
+      <li>
+        <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">Főoldal</a>
+      </li>
+      <li><a routerLink="/webshop" routerLinkActive="active">Webshop</a></li>
+      <li><a routerLink="/idopontfoglalas" routerLinkActive="active">Időpontfoglalás</a></li>
+      <li><a routerLink="/kalkulator" routerLinkActive="active">Kalkulátor</a></li>
+      <li><a routerLink="/szamlazas" routerLinkActive="active">Számlázás</a></li>
+    </ul>
+
+    <div class="navbar-actions">
+      <button class="icon-button" aria-label="Sötét mód" (click)="toggleDark.emit()">
+        {{ dark() ? '☀️' : '🌙' }}
+      </button>
+      <button class="icon-button" aria-label="Kosár">🛒</button>
+      <a routerLink="/bejelentkezes" class="login-link">Belépés</a>
+      <button class="admin-button">Admin</button>
+    </div>
+  </div>
+</nav>
