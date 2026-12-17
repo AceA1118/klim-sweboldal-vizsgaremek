@@ -1,1 +1,20 @@
-<p>services works!</p>
+<section class="services">
+  <div class="container">
+    <div class="services-header">
+      <h2 class="services-title">Szolgáltatásaink</h2>
+      <p class="services-subtitle">
+        Mindent megtalál nálunk, amire klímájával kapcsolatban szüksége lehet.
+      </p>
+    </div>
+
+    <div class="services-grid">
+      @for (service of services; track service.title) {
+        <div class="service-card">
+          <div class="service-icon">{{ service.icon }}</div>
+          <h3 class="service-title">{{ service.title }}</h3>
+          <p class="service-desc">{{ service.desc }}</p>
+        </div>
+      }
+    </div>
+  </div>
+</section>
