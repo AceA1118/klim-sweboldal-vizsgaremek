@@ -1,0 +1,50 @@
+<section class="hero">
+  <div class="container hero-grid">
+    <div>
+      <div class="hero-badge">Szabad időpont elérhető</div>
+
+      <h1 class="hero-title">
+        <span>Csákó</span>
+        <span class="gradient-text">Klíma</span>
+      </h1>
+
+      <p class="hero-description">
+        Profi klímaszerelés, karbantartás és szerviz Budapesten és környékén.
+        12 éves tapasztalattal és 500+ elégedett ügyféllel.
+      </p>
+
+      <div class="hero-buttons">
+        <button class="button button-primary" routerLink="/idopontfoglalas">
+          Időpontot foglalok
+        </button>
+        <button class="button button-outline" routerLink="/webshop">
+          Klímát vásárolok
+        </button>
+        <button class="button button-muted" routerLink="/kalkulator">
+          Kalkulátor →
+        </button>
+      </div>
+    </div>
+
+    <div class="hero-card">
+      <div class="hero-card-header">
+        <div class="hero-card-icon">❄</div>
+        <div>
+          <div class="hero-card-title">Gyors reagálás</div>
+          <div class="hero-card-subtitle">Átlag 2 órán belül</div>
+        </div>
+      </div>
+
+      <div class="stats-grid">
+        @for (stat of stats; track stat.label) {
+          <div class="stat">
+            <div class="stat-value gradient-text">{{ stat.value }}</div>
+            <div class="stat-label">{{ stat.label }}</div>
+          </div>
+        }
+      </div>
+
+      <div class="hero-phone">+36 20 827 8312 — Hívjon most!</div>
+    </div>
+  </div>
+</section>
